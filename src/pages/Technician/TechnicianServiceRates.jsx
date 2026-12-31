@@ -714,8 +714,7 @@ const CATEGORIES = [
 // ======================================================
 
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
-).replace(/\/+$/, "");
+  import.meta.env.VITE_API_URL || "/api").replace(/\/+$/, "");
 
 const API_BASE = `${API_URL}/repair-service`;
 

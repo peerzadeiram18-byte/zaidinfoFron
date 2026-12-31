@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./TechnicianSettings.css";
-
+const TECH_API = (import.meta.env.VITE_API_URL || "/api").replace(/\/+$/, "");
 const TechnicianSettings = () => {
   // State for Profile Info
   const [profile, setProfile] = useState({
@@ -36,8 +36,8 @@ const TechnicianSettings = () => {
           });
         }
 
-        const res = await axios.get("http://localhost:5000/api/newRepair/profile", {
-          headers: { Authorization: `Bearer ${token}` },
+const res = await axios.get(`${TECH_API}/newRepair/profile`, {
+            headers: { Authorization: `Bearer ${token}` },
         });
 
         if (res.data?.success && res.data?.data) {
@@ -79,7 +79,7 @@ const TechnicianSettings = () => {
 
     try {
       const res = await axios.put(
-        "http://localhost:5000/api/newRepair/profile",
+`${TECH_API}/newRepair/profile`,
         {
           name: profile.name,
           email: profile.email,
@@ -138,9 +138,8 @@ const TechnicianSettings = () => {
 
     try {
       const res = await axios.put(
-        "http://localhost:5000/api/newRepair/change-password",
-        {
-          currentPassword: passwordData.currentPassword,
+`${TECH_API}/newRepair/change-password`,
+        {          currentPassword: passwordData.currentPassword,
           newPassword: passwordData.newPassword,
         },
         { headers: { Authorization: `Bearer ${token}` } }
